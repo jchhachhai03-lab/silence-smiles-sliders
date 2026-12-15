@@ -1,0 +1,10 @@
+{
+  "name": "silence-smiles-sliders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A moonlit gothic digital book, with text reproduced exactly from the supplied Word document.",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check dist/app.js"
+  }
+}

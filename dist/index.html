@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19">
+  <meta name="description" content="Silence, Smiles, and Sliders: Managing Emotions in College — Jonathan Chhachhai.">
+  <title>Silence, Smiles, and Sliders</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/moonlit-abbey.png" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="corner-flourish" viewBox="0 0 120 120">
+        <g fill="none" stroke="currentColor" stroke-width=".85" stroke-linecap="round">
+          <path d="M3 112V25C3 13 13 3 25 3h87M11 89V28c0-10 7-17 17-17h61"/>
+          <path d="M2 54C19 54 36 43 34 26 32 12 18 8 14 16c-5 10 13 16 21 10C49 15 50 0 63 3c11 3 3 17-7 13C39 9 17 32 25 50c6 15 29 11 28-3-1-10-14-12-17-4-4 11 19 19 27 5 7-12 0-25 17-27"/>
+          <path d="M54 2C54 19 43 36 26 34 12 32 8 18 16 14c10-5 16 13 10 21C15 49 0 50 3 63c3 11 17 3 13-7C9 39 32 17 50 25c15 6 11 29-3 28-10-1-12-14-4-17 11-4 19 19 5 27-12 7-25 0-27 17"/>
+          <path d="M17 17 4 4m26 8 3-8m-21 26-8 3M72 11c9 0 13 3 18 8M11 72c0 9 3 13 8 18"/>
+        </g>
+        <g fill="currentColor"><path d="m82 17 3 5-3 5-3-5ZM17 82l5-3 5 3-5 3Z"/><circle cx="4" cy="4" r="2"/></g>
+      </symbol>
+      <symbol id="moon-divider" viewBox="0 0 230 42">
+        <path d="M4 21h77m68 0h77" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <path d="M120 6c-9 2-14 13-7 22 3 4 8 6 13 5-4 4-12 5-18 1-13-8-9-27 5-29 3 0 5 0 7 1Z" fill="currentColor"/>
+        <path d="m139 16 1.5 4.5L145 22l-4.5 1.5L139 28l-1.5-4.5L133 22l4.5-1.5ZM89 19l.8 2.2L92 22l-2.2.8L89 25l-.8-2.2L86 22l2.2-.8Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="star-divider" viewBox="0 0 230 36">
+        <path d="M4 18h89m44 0h89" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <path d="m115 2 2.6 11.4L125 8l-5.4 7.4L131 18l-11.4 2.6L125 28l-7.4-5.4L115 34l-2.6-11.4L105 28l5.4-7.4L99 18l11.4-2.6L105 8l7.4 5.4Z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#open-book">Skip to book</a>
+  <div class="night-scene" aria-hidden="true"></div>
+  <div class="candle-glow" aria-hidden="true"></div>
+  <div class="outer-frame" aria-hidden="true">
+    <svg class="frame-corner top-left"><use href="#corner-flourish"/></svg>
+    <svg class="frame-corner top-right"><use href="#corner-flourish"/></svg>
+    <svg class="frame-corner bottom-left"><use href="#corner-flourish"/></svg>
+    <svg class="frame-corner bottom-right"><use href="#corner-flourish"/></svg>
+  </div>
+
+  <main>
+    <section id="cover-view" class="cover-view" aria-label="Book cover">
+      <div class="cover-content">
+        <h1 id="cover-title"><span class="cover-main">Silence, Smiles,<br> and Sliders:</span><span class="cover-subtitle"> Managing Emotions in College</span></h1>
+        <svg class="moon-ornament" aria-hidden="true"><use href="#moon-divider"/></svg>
+        <p id="cover-author" class="cover-author">Jonathan Chhachhai</p>
+        <div class="open-book-wrap">
+          <button id="open-book" class="book-button" type="button">Open the Book</button>
+          <span class="ribbon" aria-hidden="true"></span>
+        </div>
+        <nav class="cover-navigation" aria-label="Book navigation">
+          <button id="show-contents" class="text-button" type="button">Chapters</button>
+        </nav>
+        <div id="cover-metadata" class="cover-metadata"><span>Sociology of Emotion</span><span>7 December 2026</span></div>
+      </div>
+      <svg class="cover-bottom-star" aria-hidden="true"><use href="#star-divider"/></svg>
+    </section>
+
+    <section id="reader-view" class="reader-view" aria-label="Book reader" hidden>
+      <header class="reader-toolbar">
+        <button id="close-book" class="small-button" type="button" title="Return to cover">Cover</button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <span id="chapter-running-title" class="running-title"></span>
+        <div class="reader-tools">
+          <button id="text-smaller" class="font-button" type="button" aria-label="Decrease text size" title="Decrease text size">A<span>−</span></button>
+          <button id="text-larger" class="font-button" type="button" aria-label="Increase text size" title="Increase text size">A<span>+</span></button>
+          <button id="reader-contents" class="small-button" type="button">Chapters</button>
+        </div>
+      </header>
+
+      <div class="reader-stage">
+        <article id="reading-page" class="reading-page" aria-label="Current page">
+          <div class="page-frame" aria-hidden="true">
+            <svg class="page-corner top-left"><use href="#corner-flourish"/></svg>
+            <svg class="page-corner top-right"><use href="#corner-flourish"/></svg>
+            <svg class="page-corner bottom-left"><use href="#corner-flourish"/></svg>
+            <svg class="page-corner bottom-right"><use href="#corner-flourish"/></svg>
+          </div>
+          <h2 id="page-heading" class="page-heading"></h2>
+          <div id="page-body" class="page-body"></div>
+        </article>
+        <footer class="reader-footer" aria-label="Page navigation">
+          <button id="prev-page" class="page-button" type="button">Previous</button>
+          <div class="page-progress">
+            <span id="page-position" class="page-position" role="status" aria-live="polite"></span>
+            <progress id="reading-progress" max="100" value="0" aria-label="Reading progress"></progress>
+          </div>
+          <button id="next-page" class="page-button" type="button">Next</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="contents-dialog" class="contents-dialog" aria-labelledby="contents-title">
+    <div class="contents-heading">
+      <h2 id="contents-title">Chapters</h2>
+      <button id="contents-close" class="close-button" type="button" aria-label="Close chapters">×</button>
+    </div>
+    <svg class="contents-ornament" aria-hidden="true"><use href="#star-divider"/></svg>
+    <ol id="contents-list" class="contents-list"></ol>
+  </dialog>
+  <noscript><p class="no-script">Enable JavaScript to open the book.</p></noscript>
+</body>
+</html>
